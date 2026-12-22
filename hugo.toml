@@ -1,7 +1,7 @@
 # Site de veille technologique LabVeilTech : UX research × intégration de l'IA
 # Règles du projet : voir CLAUDE.md
 
-baseURL = "https://blancardo135.github.io/labveilletech/" # repo github.com/Blancardo135/labveilletech
+baseURL = "https://blancardo135.github.io/labveiltech/" # repo github.com/Blancardo135/labveiltech
 title = "LabVeilTech · UX research × IA"
 theme = "PaperMod"
 

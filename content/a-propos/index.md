@@ -103,7 +103,7 @@ Le site est produit par un **générateur de site statique** (SSG), en quatre é
 
 ### Le pipeline de publication (CI/CD)
 
-Le code source est sur GitHub, dans le dépôt [`labveilletech`](https://github.com/Blancardo135/labveilletech). À chaque `push` sur la branche `main`, une **GitHub Action** automatise cinq étapes :
+Le code source est sur GitHub, dans le dépôt [`labveiltech`](https://github.com/Blancardo135/labveiltech). À chaque `push` sur la branche `main`, une **GitHub Action** automatise cinq étapes :
 
 1. **Nouvelle version** : un push sur `main` déclenche le workflow.
 2. **Installer les outils** : la machine de GitHub installe Hugo, en version fixée (0.170.0, la même qu'en local).

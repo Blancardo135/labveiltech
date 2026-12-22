@@ -15,7 +15,7 @@ La grille ci-dessous totalise 80 %. Les 20 % restants ne sont pas précisés ici
 ### Ce que demandent les slides du Lab 3
 - **Definition of Done (pour le prochain cours)** : site Hugo en place et **pipeline de publication** fonctionnel.
 - **Exercice pratique nº5** : choisir un SSG ; créer un repo GitHub nommé **`labveilletech`** ; créer le site ; bien choisir et installer un thème ; créer la page À propos.
-  - Repo : **[Blancardo135/labveilletech](https://github.com/Blancardo135/labveilletech)**. Le dossier local s'appelle `labveiltech`. URL publique : `https://blancardo135.github.io/labveilletech/`.
+  - Repo réel : **[Blancardo135/labveiltech](https://github.com/Blancardo135/labveiltech)** (nom confirmé par Romain le 22 décembre 2026, au lieu de `labveilletech` demandé par la consigne). URL publique : `https://blancardo135.github.io/labveiltech/`. Remote git en SSH : `git@github.com:Blancardo135/labveiltech.git`.
 - **Arborescence attendue par l'enseignant** :
   - Accueil
   - Articles : **Article 0** « Mon système de veille, mes abonnements, ma routine » · **Article 1** « Apprendre avec les LLM dans mon domaine » · **Articles 2, 3, 4** (les 3 signaux)
@@ -90,10 +90,10 @@ git submodule update --init --recursive   :: après un clone
 
 ### 1.1 Hébergement et CI/CD (critère T4) : GitHub Pages + GitHub Actions
 On suit la méthode montrée dans les slides : `peaceiris/actions-hugo` pour installer Hugo, puis `peaceiris/actions-gh-pages`, qui publie `public/` sur la branche **`gh-pages`**.
-- Repo GitHub **`Blancardo135/labveilletech`**. Dans Settings → Pages → Source : **Deploy from a branch** → `gh-pages` / `(root)`, à régler après le premier run.
+- Repo GitHub **`Blancardo135/labveiltech`**. Dans Settings → Pages → Source : **Deploy from a branch** → `gh-pages` / `(root)`, à régler après le premier run.
 - Settings → Actions → General → Workflow permissions : **Read and write** (nécessaire pour pousser sur `gh-pages`).
 - **On ne commit jamais `public/`.** C'est le workflow qui construit et publie à chaque push sur `main`.
-- `baseURL` dans `hugo.toml` : `https://blancardo135.github.io/labveilletech/`.
+- `baseURL` dans `hugo.toml` : `https://blancardo135.github.io/labveiltech/`.
 - **Version de Hugo épinglée**, jamais `latest`, et identique à la version locale. Les slides le présentent comme une dette inévitable assumée.
 - Les 5 étapes que le pipeline automatise (à reprendre dans À propos) : nouvelle version → installer les outils → récupérer le code → générer le site → publier.
 
