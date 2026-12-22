@@ -1,0 +1,4 @@
+<section class="carte{{ with .Get "couleur" }} bord-{{ . }}{{ end }}">
+  {{- with .Get "titre" }}<p class="carte-titre">{{ . }}</p>{{ end }}
+  {{ .Inner | $.Page.RenderString (dict "display" "block") }}
+</section>

@@ -1,0 +1,28 @@
+# Ikigai de Romain (board FigJam « LabVeilTech_Livrables_1 »), voir CLAUDE.md §5.1
+centre: "Comprendre la personne et produire une solution adaptée."
+cercles:
+  - id: amour
+    titre: "Ce que j'aime"
+    items: ["Sport et lecture", "Développement de solutions", "Graphisme, creuser l'utilisation de l'IA, branding"]
+  - id: talent
+    titre: "Ce pour quoi je suis doué"
+    items: ["Organisation, esprit critique, trouver des solutions", "UX/UI", "Prendre le temps de creuser, curiosité", "Rôles naturels : vue d'ensemble, organisation, pitch, sens du message"]
+  - id: monde
+    titre: "Ce dont le monde a besoin"
+    items: ["Remédier au manque d'accès et de connaissances", "Des gens motivés qui comprennent les outils", "Se démarquer", "Favoriser l'identification à des entités"]
+  - id: metier
+    titre: "Ce pour quoi je peux être payé"
+    items: ["Branding, graphisme, développement", "UX", "Être salarié et mener des projets personnels à côté"]
+intersections:
+  - nom: Passion
+    entre: [amour, talent]
+    texte: "Un projet digital qui fait sens (branding, UX, IA, graphisme) ; réduire les difficultés des gens."
+  - nom: Mission
+    entre: [amour, monde]
+    texte: "Accompagner les gens, les aider à se démarquer, creuser et trouver des solutions."
+  - nom: Profession
+    entre: [talent, metier]
+    texte: "Comprendre un brief avec une vision à 360° ; organiser une équipe."
+  - nom: Vocation
+    entre: [monde, metier]
+    texte: "Aider les gens à comprendre ; faciliter l'accès et créer des solutions qui font sens dans un contexte."

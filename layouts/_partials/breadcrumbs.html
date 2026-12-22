@@ -1,0 +1,9 @@
+{{- /*
+  Surcharge de themes/PaperMod/layouts/_partials/breadcrumbs.html
+  Pas de fil d'Ariane : en haut d'un article, un simple lien pour revenir à la liste des articles.
+*/ -}}
+{{- if and .IsPage (eq .Section "articles") }}
+{{- with .Parent }}
+<a class="retour-articles" href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> Tous les articles</a>
+{{- end }}
+{{- end }}

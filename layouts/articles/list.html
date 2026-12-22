@@ -1,0 +1,102 @@
+{{- /*
+  Surcharge LabVeilTech : liste des articles avec filtres à facettes (CLAUDE.md §4).
+  - Panneau de filtres à gauche (cases à cocher regroupées par facette), liste à droite, tout aligné à gauche.
+  - Règle : « ou » à l'intérieur d'une facette, « et » entre facettes. Un article n'a qu'une catégorie,
+    mais on peut en cocher plusieurs pour filtrer (cf. parcours d'exemple).
+  - Seules les valeurs utilisées par au moins un article sont proposées (la liste complète est sur À propos).
+  - Sans JS : le panneau reste caché, des liens mènent aux pages de taxonomie Hugo.
+*/ -}}
+{{- define "main" }}
+{{- $pages := .RegularPages }}
+{{- $tax := hugo.Data.taxonomie }}
+
+<header class="page-header articles-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="page-lead">{{ . }}</p>
+  {{- end }}
+</header>
+
+<div class="articles-page">
+
+<aside class="filtres" aria-label="Filtrer les articles" data-filtres hidden>
+  <details class="filtres-details" data-filtres-details open>
+    <summary class="filtres-ouvrir">Filtrer les articles <span class="filtres-nb" data-nb-actifs hidden></span></summary>
+
+    <div class="filtres-corps">
+      <div class="filtres-entete">
+        <p class="filtres-titre">Filtrer</p>
+        <button type="button" class="lien-reset" data-reset hidden>Tout effacer</button>
+      </div>
+      <p class="filtres-aide">Coche une ou plusieurs cases. Dans un même groupe, il suffit qu'une case corresponde ; d'un groupe à l'autre, toutes doivent correspondre.</p>
+
+      <fieldset class="facette">
+        <legend><span class="facette-nom">Thème</span><span class="facette-question">{{ $tax.categories_question }}</span></legend>
+        <ul class="facette-options">
+          {{- range $tax.categories }}
+          {{- $nb := len (where $pages "Params.categories" "intersect" (slice .nom)) }}
+          {{- if gt $nb 0 }}
+          <li><label class="option">
+            <input type="checkbox" data-facette="theme" value="{{ .slug }}" data-label="{{ .nom }}">
+            <span class="option-nom">{{ .nom }}</span>
+            <span class="option-nb" data-nb>{{ $nb }}</span>
+          </label></li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </fieldset>
+
+      {{- range $tax.facettes }}
+      {{- $facette := .nom | urlize }}
+      {{- $options := slice }}
+      {{- range .tags }}
+      {{- $nb := len (where $pages "Params.tags" "intersect" (slice .)) }}
+      {{- if gt $nb 0 }}{{ $options = $options | append (dict "tag" . "nb" $nb) }}{{ end }}
+      {{- end }}
+      {{- if $options }}
+      <fieldset class="facette">
+        <legend><span class="facette-nom">{{ .nom }}</span>{{ with .question }}<span class="facette-question">{{ . }}</span>{{ end }}</legend>
+        <ul class="facette-options">
+          {{- range $options }}
+          <li><label class="option">
+            <input type="checkbox" data-facette="{{ $facette }}" value="{{ .tag | urlize }}" data-label="{{ .tag }}">
+            <span class="option-nom">{{ .tag }}</span>
+            <span class="option-nb" data-nb>{{ .nb }}</span>
+          </label></li>
+          {{- end }}
+        </ul>
+      </fieldset>
+      {{- end }}
+      {{- end }}
+    </div>
+  </details>
+</aside>
+
+<section class="articles-resultats" aria-label="Articles">
+  <div class="resultats-barre" data-filtres-barre hidden>
+    <p class="resultats-compteur" aria-live="polite" data-compteur>{{ len $pages }} articles</p>
+    <ul class="filtres-actifs" data-actifs aria-label="Filtres actifs"></ul>
+  </div>
+
+  <noscript>
+    <p class="filtres-sans-js">
+      Filtrer : <a href="{{ "categories/" | relURL }}">par catégorie</a> · <a href="{{ "tags/" | relURL }}">par tag</a>
+    </p>
+  </noscript>
+
+  <ol class="article-liste" data-articles>
+    {{- range $pages }}
+    {{- partial "article_row.html" . }}
+    {{- end }}
+  </ol>
+  <div class="article-vide" data-vide hidden>
+    <p>Aucun article ne correspond à cette combinaison.</p>
+    <button type="button" class="btn btn-secondary" data-reset>Tout effacer</button>
+  </div>
+</section>
+
+</div>
+
+{{- $js := resources.Get "js/filtres.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}

@@ -1,0 +1,31 @@
+{{- /*
+  Surcharge LabVeilTech : accueil plein écran (photo, phrase unique, CTA).
+  Photo : assets/images/photo-romain.webp (détourée, fond transparent).
+*/ -}}
+{{- define "main" }}
+<section class="hero" aria-labelledby="hero-title">
+  <figure class="hero-visual">
+    {{- /* Versions préparées hors Hugo (l'édition standard n'encode pas le WebP) : voir CLAUDE.md §3.1 */}}
+    {{- $p1 := resources.Get "images/photo-romain-760.webp" }}
+    {{- $p2 := resources.Get "images/photo-romain-1520.webp" }}
+    {{- with $p1 }}
+    <img class="hero-photo" src="{{ .RelPermalink }}"
+      {{- with $p2 }} srcset="{{ $p1.RelPermalink }} 760w, {{ .RelPermalink }} 1520w" sizes="(max-width: 820px) 320px, 40vw"{{ end }}
+      width="{{ .Width }}" height="{{ .Height }}"
+      alt="Portrait de Romain Blanchard, bras croisés, pull blanc" fetchpriority="high">
+    {{- end }}
+  </figure>
+
+  <div class="hero-text">
+    <h1 id="hero-title">Hey, moi c'est Romain.</h1>
+    <p class="hero-description">
+      Étudiant en ingénierie des médias à la HEIG-VD, je fais ici ma veille sur la façon dont l'IA transforme
+      la recherche utilisateur : comprendre la personne, puis produire une solution adaptée.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ "articles/" | relURL }}">Lire la veille</a>
+      <a class="btn btn-secondary" href="{{ "a-propos/" | relURL }}">À propos</a>
+    </div>
+  </div>
+</section>
+{{- end }}

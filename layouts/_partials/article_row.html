@@ -1,0 +1,30 @@
+{{- /* Une ligne de la liste d'articles : méta, titre en gras, premières lignes, tags. */ -}}
+{{- $cat := index (.Params.categories | default slice) 0 }}
+{{- $couleur := "" }}
+{{- range hugo.Data.taxonomie.categories }}{{ if eq .nom $cat }}{{ $couleur = .couleur }}{{ end }}{{ end }}
+{{- $tags := slice }}
+{{- range .Params.tags }}{{ $tags = $tags | append (. | urlize) }}{{ end }}
+<li class="article-row" data-categorie="{{ $cat | urlize }}" data-tags="{{ delimit $tags " " }}">
+  <p class="article-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+    {{- with $cat }}
+    <span class="sep" aria-hidden="true">·</span>
+    <span class="article-cat cat-{{ $couleur }}">{{ . }}</span>
+    {{- end }}
+    <span class="sep" aria-hidden="true">·</span>
+    <span>{{ .ReadingTime }} min</span>
+    {{- if .Params.signal_phare }}
+    <span class="sep" aria-hidden="true">·</span>
+    <span class="article-phare">Signal phare</span>
+    {{- end }}
+  </p>
+  <h2 class="article-titre"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p class="article-extrait">{{ .Summary | plainify | htmlUnescape | truncate 220 }}</p>
+  {{- with .GetTerms "tags" }}
+  <ul class="article-tags" aria-label="Tags">
+    {{- range . }}
+    <li><a class="chip chip-tag chip-sm" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</li>

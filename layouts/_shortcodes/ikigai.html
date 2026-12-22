@@ -1,0 +1,33 @@
+{{- /*
+  Ikigai de Romain : un grand schéma à 4 cercles qui contient tout le contenu du board.
+  Les noms des cercles (« Ce que j'aime »…) sont posés à l'extérieur des cercles.
+  Dans chaque cercle : ce que j'y ai mis ; dans chaque croisement : Passion, Mission, Profession, Vocation ;
+  au centre : la phrase qui guide ma veille.
+  Sur écran étroit, le schéma se replie en cartes (voir charte.css, requête de conteneur « ikigai »).
+  Données : data/ikigai.yaml
+*/ -}}
+{{- $d := hugo.Data.ikigai }}
+<div class="ikigai">
+  <figure class="ikg" aria-label="Mon ikigai : quatre cercles qui se croisent">
+    {{- range $d.cercles }}
+    <span class="ikg-rond rond-{{ .id }}" aria-hidden="true"></span>
+    {{- end }}
+
+    <p class="ikg-centre">{{ $d.centre }}</p>
+
+    {{- range $d.cercles }}
+    <p class="ikg-label label-{{ .id }}" id="ikg-{{ .id }}">{{ .titre }}</p>
+    <ul class="ikg-zone zone-{{ .id }}" aria-labelledby="ikg-{{ .id }}">
+      {{- range .items }}<li>{{ . }}</li>{{ end -}}
+    </ul>
+    {{- end }}
+
+    {{- range $d.intersections }}
+    <div class="ikg-inter inter-{{ .nom | urlize }}">
+      <p class="ikg-inter-nom">{{ .nom }}</p>
+      <p class="ikg-inter-texte">{{ .texte }}</p>
+    </div>
+    {{- end }}
+
+  </figure>
+</div>

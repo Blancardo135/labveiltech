@@ -1,0 +1,84 @@
+# Site de veille technologique LabVeilTech : UX research × intégration de l'IA
+# Règles du projet : voir CLAUDE.md
+
+baseURL = "https://blancardo135.github.io/labveilletech/" # repo github.com/Blancardo135/labveilletech
+title = "LabVeilTech · UX research × IA"
+theme = "PaperMod"
+
+defaultContentLanguage = "fr"
+enableRobotsTXT = true
+removePathAccents = true
+capitalizeListTitles = false # garde « #méthode » tel quel # URLs sans accents : /categories/integration-ia/
+
+[languages.fr]
+  label = "Français"
+  locale = "fr-CH"
+
+[pagination]
+  pagerSize = 5 # l'accueil affiche les 5 derniers articles
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+# Pas de JSON (pas de recherche côté client) : frugalité, voir CLAUDE.md §4
+[outputs]
+  home = ["HTML", "RSS"]
+
+[markup]
+  [markup.goldmark.parser.attribute]
+    block = true # permet {.etapes} sous une liste Markdown
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[params]
+  env = "production"
+  description = "Veille technologique de Romain Blanchard sur la recherche utilisateur (UX research) et l'intégration de l'IA."
+  author = "Romain Blanchard"
+  mainSections = ["articles"]
+
+  # Dark mode désactivé : pas aligné sur la charte (dette assumée, voir À propos)
+  defaultTheme = "light"
+  disableThemeToggle = true
+
+  ShowReadingTime = true
+  hideAuthor = true # un seul auteur : inutile de le répéter
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = false
+  ShowCodeCopyButtons = false
+  ShowShareButtons = false
+  ShowRssButtonInSectionTermList = false # moins de bruit autour des listes
+  ShowToc = false # sommaire seulement sur À propos (front matter)
+  TocOpen = false
+  ShowWordCount = false
+  disableScrollToTop = false
+  hideFooter = false
+
+  [params.assets]
+    theme_color = "#0D2A72"
+    # Une seule icône SVG pour tout : pas de requêtes 404 vers les favicons par défaut du thème
+    favicon = "favicon.svg"
+    favicon16x16 = "favicon.svg"
+    favicon32x32 = "favicon.svg"
+    apple_touch_icon = "favicon.svg"
+    safari_pinned_tab = "favicon.svg"
+
+
+[menus]
+  [[menus.main]]
+    name = "Accueil"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Articles"
+    pageRef = "/articles"
+    weight = 20
+  [[menus.main]]
+    name = "À propos"
+    pageRef = "/a-propos"
+    weight = 30

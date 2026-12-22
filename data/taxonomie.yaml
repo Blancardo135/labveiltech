@@ -1,0 +1,33 @@
+# Liste contrôlée de la classification (CLAUDE.md §4). Source unique pour les filtres et la page À propos.
+# Chaque catégorie reprend une nuance de bleu associée à un cercle de l'ikigai (voir assets/css/extended/charte.css).
+# « question » : aide affichée sous le nom de chaque facette dans les filtres de la page Articles.
+categories_question: De quelle partie de mon domaine ça parle ?
+categories:
+  - nom: Recherche utilisateur
+    slug: recherche-utilisateur
+    couleur: monde        # « Ce dont le monde a besoin » : comprendre les besoins
+  - nom: Conception
+    slug: conception
+    couleur: talent       # « Ce pour quoi je suis doué » : UX/UI
+  - nom: Intégration IA
+    slug: integration-ia
+    couleur: amour        # « Ce que j'aime » : creuser l'utilisation de l'IA
+  - nom: Accompagnement
+    slug: accompagnement
+    couleur: metier       # « Ce pour quoi je peux être payé » : accompagner, organiser
+facettes:
+  - nom: Nature
+    question: Quel type de contenu ?
+    tags: [actualité, étude, méthode, outil, opinion]
+  - nom: Média
+    question: Sous quelle forme ?
+    tags: [texte, audio, vidéo, événement]
+  - nom: Périodicité
+    question: À quel rythme la source publie ?
+    tags: [temps-réel, hebdo, mensuel, ponctuel]
+  - nom: Émetteur
+    question: Qui publie ?
+    tags: [institution, entreprise, expert, communauté]
+  - nom: Mots-clés libres
+    question: Sujets transversaux
+    tags: [observation, confiance, de-skilling, agents-IA, instrumentation]

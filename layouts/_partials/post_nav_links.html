@@ -1,0 +1,15 @@
+{{- /*
+  Surcharge de themes/PaperMod/layouts/_partials/post_nav_links.html
+  Navigation en bas d'article, volontairement discrète : seulement « Article suivant » et son titre.
+*/ -}}
+{{- $pages := partialCached "templates/_funcs/main-section-pages.html" . site.Language.Lang }}
+{{- if and (gt (len $pages) 1) (in $pages . ) }}
+{{- with $pages.Prev . }}
+<nav class="article-nav" aria-label="Article suivant">
+  <a class="article-nav-suivant" href="{{ .Permalink }}" rel="next">
+    <span class="article-nav-sens">Article suivant <span aria-hidden="true">→</span></span>
+    <span class="article-nav-titre">{{ .Title }}</span>
+  </a>
+</nav>
+{{- end }}
+{{- end }}
