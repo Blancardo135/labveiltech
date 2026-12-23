@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://blancardo135.github.io/labveiltech/sitemap.xml
