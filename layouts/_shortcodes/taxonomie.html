@@ -1,37 +1,49 @@
-{{- /* Catégories et tags de la liste contrôlée. Données : data/taxonomie.yaml */ -}}
+{{- /* Liste contrôlée présentée comme un panneau de filtres, une colonne par facette. Données : data/taxonomie.yaml */ -}}
 {{- $t := hugo.Data.taxonomie }}
+{{- $articles := where site.RegularPages "Section" "articles" }}
 <div class="taxo">
-  <section class="taxo-bloc">
-    <p class="carte-titre">Catégorie <span class="taxo-regle">exclusive : une seule par article</span></p>
-    <ul class="taxo-chips">
-      {{- range $t.categories }}
-      {{- $c := .couleur }}
-      {{- with site.GetPage (printf "/categories/%s" .slug) }}
-      <li><a class="chip chip-cat cat-{{ $c }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-      {{- else }}
-      <li><span class="chip chip-cat cat-{{ $c }} is-vide" title="Aucun article pour l'instant">{{ .nom }}</span></li>
-      {{- end }}
-      {{- end }}
-    </ul>
-  </section>
-  <section class="taxo-bloc">
-    <p class="carte-titre">Tags <span class="taxo-regle">ouverts : plusieurs par article, liste contrôlée</span></p>
-    <dl class="taxo-facettes">
-      {{- range $t.facettes }}
-      <div>
-        <dt>{{ .nom }}</dt>
-        <dd><ul class="taxo-chips">
-          {{- range .tags }}
-          {{- with site.GetPage (printf "/tags/%s" .) }}
-          <li><a class="chip chip-tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
-          {{- else }}
-          <li><span class="chip chip-tag is-vide" title="Aucun article pour l'instant">#{{ . }}</span></li>
-          {{- end }}
-          {{- end }}
-        </ul></dd>
-      </div>
-      {{- end }}
-    </dl>
-    <p class="taxo-legende">En grisé : tags prévus dans la liste, sans article pour l'instant.</p>
-  </section>
+  <div class="taxo-entete">
+    <p class="taxo-titre">Les filtres de ma veille</p>
+    <p class="taxo-regle">Une catégorie par article, plusieurs tags. Le nombre indique combien d'articles portent la valeur.</p>
+  </div>
+  <div class="taxo-colonnes">
+    <section class="taxo-col">
+      <p class="taxo-facette">Thème <span>catégorie, une seule</span></p>
+      <p class="taxo-question">{{ $t.categories_question }}</p>
+      <ul>
+        {{- range $t.categories }}
+        {{- $nom := .nom }}
+        {{- $n := len (where $articles "Params.categories" "intersect" (slice $nom)) }}
+        {{- $lien := "" }}
+        {{- range site.Taxonomies.categories }}{{ if eq .Page.Title $nom }}{{ $lien = .Page.RelPermalink }}{{ end }}{{ end }}
+        {{- if $lien }}
+        <li><a class="taxo-val" href="{{ $lien }}"><span class="taxo-case" aria-hidden="true"></span>{{ $nom }}<span class="taxo-n">{{ $n }}</span></a></li>
+        {{- else }}
+        <li><span class="taxo-val is-vide"><span class="taxo-case" aria-hidden="true"></span>{{ $nom }}<span class="taxo-n">0</span></span></li>
+        {{- end }}
+        {{- end }}
+      </ul>
+    </section>
+    {{- range $t.facettes }}
+    <section class="taxo-col">
+      <p class="taxo-facette">{{ .nom }} <span>tags</span></p>
+      <p class="taxo-question">{{ .question }}</p>
+      <ul>
+        {{- range .tags }}
+        {{- $tag := . }}
+        {{- $n := len (where $articles "Params.tags" "intersect" (slice $tag)) }}
+        {{- with site.GetPage (printf "/tags/%s" $tag) }}
+        <li><a class="taxo-val" href="{{ .RelPermalink }}"><span class="taxo-case" aria-hidden="true"></span>{{ $tag }}<span class="taxo-n">{{ $n }}</span></a></li>
+        {{- else }}
+        <li><span class="taxo-val is-vide"><span class="taxo-case" aria-hidden="true"></span>{{ $tag }}<span class="taxo-n">0</span></span></li>
+        {{- end }}
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+  <div class="taxo-pied">
+    <p class="taxo-legende">En grisé : valeurs prévues, sans article pour l'instant.</p>
+    <a class="btn-secondary" href="{{ (site.GetPage "/articles").RelPermalink }}">Utiliser ces filtres sur la page Articles →</a>
+  </div>
 </div>

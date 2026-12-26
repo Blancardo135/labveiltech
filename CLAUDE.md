@@ -84,7 +84,7 @@ git submodule update --init --recursive   :: après un clone
 - Toute personnalisation passe par la **surcharge** à la racine du projet, avec la même arborescence que le thème :
   - templates : `layouts/…` (ex. `layouts/_partials/post_meta.html`, `layouts/single.html`). PaperMod prévoit aussi des points d'extension vides : `layouts/_partials/extend_head.html`, `extend_footer.html`, `extend_post_content.html` ;
   - styles : fichiers CSS dans `assets/css/extended/` (chargés automatiquement par PaperMod). La charte est dans `assets/css/extended/charte.css`. Avant de surcharger un fichier, vérifier son nom et son chemin exacts dans le thème.
-- Surcharges en place : `layouts/home.html` (accueil), `layouts/articles/list.html` + `layouts/_partials/article_row.html` (liste filtrable), `layouts/_partials/post_meta.html` (catégorie), `layouts/_partials/post_nav_links.html` (en bas d'article : juste « Article suivant » + titre, discret), `layouts/_partials/breadcrumbs.html` (en haut d'article : lien « ← Tous les articles » à la place du fil d'Ariane), `layouts/_shortcodes/` (`ikigai`, `cartes`/`carte`, `taxonomie`), `assets/css/extended/charte.css`, `assets/js/filtres.js`, `data/taxonomie.yaml`, `data/ikigai.yaml`, `static/favicon.svg`, `static/fonts/`.
+- Surcharges en place : `layouts/home.html` (accueil), `layouts/articles/list.html` + `layouts/_partials/article_row.html` (liste filtrable), `layouts/_partials/post_meta.html` (catégorie), `layouts/_partials/post_nav_links.html` (en bas d'article : juste « Article suivant » + titre, discret), `layouts/_partials/breadcrumbs.html` (en haut d'article : lien « ← Tous les articles » à la place du fil d'Ariane), `layouts/_shortcodes/` (`ikigai`, `cartes`/`carte`, `taxonomie` en panneau de filtres sur une ligne, `socle`), `assets/css/extended/charte.css`, `assets/js/filtres.js`, `data/taxonomie.yaml`, `data/ikigai.yaml`, `static/favicon.svg`, `static/fonts/`.
 - Markdown : `{.etapes}` sous une liste numérotée l'affiche en étapes (attributs de bloc Goldmark activés).
 - Avant de surcharger, lire le fichier d'origine dans `themes/` et ne recopier que ce qui est nécessaire.
 
@@ -436,6 +436,7 @@ Les points « Appris » ci-dessus servent de matière à la fois au `## Résumé
   - Taxonomies natives qui correspondent directement à la classification par catégories et tags.
   - Limites honnêtes : dépendance au thème, besoin de connaissances techniques pour publier, version de Hugo à épingler.
 - **Dette technique** : la présenter avec le cadre du cours, d'après Bastien Jaillot, *La dette technique* (Le train de 13h37, 2015) et le *Technical Debt Quadrant* de Martin Fowler.
+  - Sur la page, ne pas citer la source (décision de Romain du 26 décembre 2026).
   - Définition : l'accumulation des risques pris au fil des phases techniques d'un projet. Elle est inévitable ; l'enjeu est de faire ses choix en connaissance de cause, avec honnêteté intellectuelle.
   - **Pour chaque dette, indiquer son type** : involontaire · négligence volontaire · assumée · inévitable.
   - Répondre à la question du cours : *quelle dette ai-je contractée en mettant ce site en place ?* (SSG, thème, versions, hébergement, pipeline)

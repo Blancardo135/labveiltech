@@ -71,14 +71,15 @@ Chaque article est classé avec deux outils complémentaires : une **catégorie*
 
 ## Système de classification {#systeme-de-classification}
 
-La taxonomie forme une **classification à facettes** : au lieu d'un seul arbre de dossiers, chaque contenu est décrit selon plusieurs axes indépendants (thème, nature, média, périodicité, émetteur). On combine ensuite ces axes pour filtrer, comme dans les [filtres de la page Articles](../articles/).
+La taxonomie forme une **classification à facettes** : au lieu d'un seul arbre de dossiers, chaque contenu est décrit selon plusieurs axes indépendants (thème, nature, média, périodicité, émetteur, plus quelques mots-clés libres). On combine ensuite ces axes pour filtrer, dans les [filtres de la page Articles](../articles/) : plusieurs valeurs cochées dans une même facette s'additionnent (« ou »), et les facettes se combinent entre elles (« et »).
 
-**Parcours d'exemple.** Mon besoin : préparer des entretiens utilisateurs assistés par l'IA.
+Les articles « signal » ont toujours une valeur dans chacune des facettes Nature, Média, Périodicité et Émetteur. Les deux articles de fond (mon système de veille, apprendre avec les LLM) ne viennent pas d'une source extérieure : ils n'ont qu'un thème, une nature et parfois un mot-clé libre.
 
-1. **Filtre 1** : thème = Recherche utilisateur
-2. **Filtre 2** : + thème = Intégration IA
-3. **Filtre 3** : + nature = méthode / tuto
-4. **Résultat** : l'article de NN/g « AI Interviewers » (texte · hebdo · entreprise)
+**Parcours d'exemple.** Mon besoin : avant un projet, relire les avis de praticiens indépendants sur l'usage de l'IA en UX.
+
+1. **Filtre 1** : thème = Intégration IA (4 articles)
+2. **Filtre 2** : + émetteur = expert (2 articles)
+3. **Résultat** : le signal de Thorsten Jonas sur les coûts cachés de l'IA et celui de Jon Sabutis, « A forklift to pick a daisy »
 {.etapes}
 
 ## À propos de moi {#a-propos-de-moi}
@@ -96,20 +97,20 @@ Le site est produit par un **générateur de site statique** (SSG), en quatre é
 1. **Contenu** : chaque page est écrite en Markdown, avec ses métadonnées (catégorie, tags, source).
 2. **Thème** : PaperMod donne la mise en page, que je personnalise sans le modifier.
 3. **Compilation** : Hugo transforme le Markdown et le thème en HTML, CSS et un peu de JavaScript.
-4. **Déploiement** : les fichiers générés sont publiés sur GitHub Pages.
+4. **Déploiement** : les fichiers générés sont publiés sur GitHub Pages, automatiquement à chaque push.
 {.etapes}
 
-**Personnalisation.** Le thème est installé comme *submodule* git : je ne touche jamais à ses fichiers. Mes ajustements sont des **surcharges** à la racine du projet : la charte (couleurs de l'ikigai, police Geist) dans `assets/css/extended/`, l'accueil et la liste d'articles filtrable dans `layouts/`, et la taxonomie dans un fichier de données (`data/taxonomie.yaml`) qui alimente à la fois les filtres et cette page. La classification utilise les **taxonomies** natives de Hugo.
+**Personnalisation.** Le thème est installé comme *submodule* git : je ne touche jamais à ses fichiers. Mes ajustements sont des **surcharges** à la racine du projet : la charte (couleurs, police Geist) dans `assets/css/extended/`, l'accueil, la liste d'articles, la navigation des articles et les blocs de cette page (ikigai, filtres, cartes) dans `layouts/`, le script des filtres dans `assets/js/`, et les données dans `data/` : `taxonomie.yaml` alimente à la fois les filtres et cette page, `ikigai.yaml` le schéma de l'ikigai. La classification utilise les **taxonomies** natives de Hugo.
 
 ### Le pipeline de publication (CI/CD)
 
 Le code source est sur GitHub, dans le dépôt [`labveiltech`](https://github.com/Blancardo135/labveiltech). À chaque `push` sur la branche `main`, une **GitHub Action** automatise cinq étapes :
 
-1. **Nouvelle version** : un push sur `main` déclenche le workflow.
-2. **Installer les outils** : la machine de GitHub installe Hugo, en version fixée (0.170.0, la même qu'en local).
-3. **Récupérer le code** : le dépôt et le thème (submodule) sont téléchargés.
+1. **Nouvelle version** : un push sur `main` déclenche le workflow (`.github/workflows/gh-pages.yml`).
+2. **Récupérer le code** : le dépôt et le thème (submodule) sont téléchargés sur une machine Ubuntu de GitHub.
+3. **Installer les outils** : l'action `peaceiris/actions-hugo` installe Hugo, en version fixée (0.170.0, la même qu'en local).
 4. **Générer le site** : `hugo --gc --minify` produit le dossier `public/`.
-5. **Publier** : `public/` est poussé sur la branche `gh-pages`, servie par GitHub Pages.
+5. **Publier** : l'action `peaceiris/actions-gh-pages` pousse `public/` sur la branche `gh-pages`, que GitHub Pages sert sur [blancardo135.github.io/labveiltech](https://blancardo135.github.io/labveiltech/).
 {.etapes}
 
 {{< cartes >}}
@@ -117,17 +118,13 @@ Le code source est sur GitHub, dans le dépôt [`labveiltech`](https://github.co
 Je n'ai qu'à écrire et pousser : la mise en ligne est automatique, identique à chaque fois et tracée dans l'historique.
 {{< /carte >}}
 {{< carte titre="Les limites" >}}
-Je dépends de GitHub (Actions et Pages). Si le build échoue, le site n'est pas mis à jour tant que l'erreur n'est pas corrigée.
+Je dépends de GitHub (Actions et Pages), et Pages gratuit impose un dépôt public. Si le build échoue, le site n'est pas mis à jour tant que l'erreur n'est pas corrigée.
 {{< /carte >}}
 {{< /cartes >}}
 
 ### Le socle technologique
 
-| Fonction | Ce qui tourne | Géré par |
-|---|---|---|
-| Hébergement web | système d'exploitation et serveur web | GitHub Pages |
-| Génération du HTML | système d'exploitation (Ubuntu) et Hugo | runner GitHub Actions |
-| Stockage de la source | Git | dépôt GitHub |
+{{< socle >}}
 
 Le développement a été assisté par Claude Code, avec un fichier `CLAUDE.md` qui fixe les règles du projet (site 100 % statique, charte, taxonomie, structure des articles).
 
@@ -165,14 +162,14 @@ Il demande Hugo 0.158.0 au minimum ; j'utilise la version 0.170.0.
 {{< cartes >}}
 {{< carte titre="Frugalité" couleur="amour" >}}
 - Les pages HTML sont **générées une fois**, au build. Aucun serveur applicatif ni base de données ne tourne en continu.
-- **Peu de JavaScript**, aucun tracker, aucun CDN : la seule police (Geist) est hébergée avec le site, en un fichier de 29 Ko.
+- **Peu de JavaScript** (le script des filtres et deux petits scripts du thème), aucun tracker, aucun CDN : la seule police (Geist) est hébergée avec le site, en un fichier de 29 Ko.
 - La page d'accueil pèse **environ 157 Ko (130 Ko transférés), en 5 requêtes** : HTML, feuille de style, police, icône et photo. La photo (90 Ko, WebP) en représente la plus grosse part. Mesure sur le build du 14 décembre 2026.
 <!-- TODO Romain : confirmer avec l'onglet Réseau des DevTools une fois en ligne. -->
 {{< /carte >}}
 {{< carte titre="Longévité" couleur="monde" >}}
 - Contenu en **Markdown**, un format ouvert lisible sans outil.
 - **HTML statique**, lisible par les navigateurs pendant très longtemps.
-- **Un seul binaire** Hugo, sans dépendances npm à maintenir.
+- **Un seul binaire** Hugo, sans dépendances npm à maintenir. Seul le thème vient de l'extérieur, en submodule.
 - Historique complet dans **Git** ; migration facile vers n'importe quel hébergeur statique ; aucun CMS à mettre à jour.
 {{< /carte >}}
 {{< /cartes >}}
@@ -205,7 +202,7 @@ Sources : [Hugo, « Benefits of static site generators »](https://gohugo.io/abo
 
 ## Dette technique {#dette-technique}
 
-La dette technique, c'est l'accumulation des risques pris au fil des choix techniques d'un projet (Bastien Jaillot, *La dette technique*, Le train de 13h37, 2015). Elle est inévitable : l'enjeu est de faire ses choix en connaissance de cause, avec honnêteté intellectuelle. Je classe chaque dette selon son type, en m'inspirant du *Technical Debt Quadrant* de Martin Fowler : involontaire, négligence volontaire, assumée ou inévitable.
+La dette technique, c'est l'accumulation des risques pris au fil des choix techniques d'un projet. Elle est inévitable : l'enjeu est de faire ses choix en connaissance de cause, avec honnêteté intellectuelle. Je classe chaque dette selon son type : involontaire, négligence volontaire, assumée ou inévitable.
 
 **Quelle dette ai-je contractée en mettant ce site en place ?**
 
@@ -217,8 +214,9 @@ La dette technique, c'est l'accumulation des risques pris au fil des choix techn
 | La police Geist (licence libre OFL) est hébergée dans le dépôt : ses mises à jour ne sont pas suivies automatiquement. | Assumée |
 | Le mode sombre est désactivé, faute d'une déclinaison de la charte. | Assumée |
 | Les filtres de la page Articles demandent JavaScript ; sans lui, seules les pages de catégorie et de tag sont disponibles. | Assumée |
+| La photo de l'accueil est préparée à la main (Pillow), car l'édition standard de Hugo n'encode pas le WebP. | Assumée |
 | Le projet est stocké dans un dossier OneDrive, avec un risque de conflits de synchronisation. | Assumée |
-| Il manque la date de publication du signal S2 (Medium). | Involontaire |
+| Il manque les dates de publication de trois signaux (Juhee Dubey, Jon Sabutis, NN/g sur le sludge) et le lien de la vidéo NN/g. | Involontaire |
 
 **Comment je la préviens.** J'applique les leviers vus au cours :
 
